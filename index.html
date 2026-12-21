@@ -560,7 +560,10 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   @media (min-width: 760px) { .gh-grid { grid-template-columns: repeat(2, 1fr); } }
   .gh-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .25s, transform .25s; }
   .gh-card:hover { border-color: var(--red); transform: translateY(-2px); }
-  .gh-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .gh-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .gh-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .gh-icon { position: relative; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 16px; color: var(--muted); text-transform: uppercase; }
+  .gh-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--bg); }
   .gh-card h4 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--text); word-break: break-word; }
   .gh-stats { font-size: 13px; color: var(--muted); white-space: nowrap; }
   .gh-card p { margin: 8px 0 0; font-size: 15px; color: var(--text-2); line-height: 1.5; }
@@ -3395,14 +3398,38 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
       const lang = r.language ? `<span class="gh-lang">${esc(r.language)}</span>` : '<span></span>';
       const stars = r.stargazers_count > 0 ? `★ ${r.stargazers_count}` : '';
       const updated = fmtDate(r.pushed_at);
+      const branch = encodeURIComponent(r.default_branch || 'main');
+      const repo = encodeURIComponent(r.name);
+      const base = `https://raw.githubusercontent.com/${USER}/${repo}/${branch}`;
+      const abbr = esc(r.name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2) || 'GH');
       return `<a class="gh-card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
         <div>
-          <div class="gh-card-top"><h4>${esc(r.name)}</h4><span class="gh-stats">${stars}</span></div>
+          <div class="gh-card-top">
+            <div class="gh-title">
+              <span class="gh-icon" aria-hidden="true">${abbr}<img src="${base}/assets/logo.svg" alt="" loading="lazy" data-try="0" data-base="${base}"></span>
+              <h4>${esc(r.name)}</h4>
+            </div>
+            <span class="gh-stats">${stars}</span>
+          </div>
           <p>${desc}</p>
         </div>
         <div class="gh-foot">${lang}<span>${isEn ? 'Updated' : 'Actualizado'} ${esc(updated)}</span></div>
       </a>`;
     }).join('');
+
+    // intenta rutas estandar de logo en el repo y deja el monograma si no existe
+    const LOGOS = ['assets/logo.png', 'docs/logo.svg', 'logo.svg'];
+    grid.querySelectorAll('.gh-icon img').forEach(img => {
+      img.addEventListener('error', () => {
+        const i = Number(img.dataset.try || 0);
+        if (i < LOGOS.length) {
+          img.dataset.try = String(i + 1);
+          img.src = `${img.dataset.base}/${LOGOS[i]}`;
+        } else {
+          img.remove();
+        }
+      });
+    });
   };
 
   try {
