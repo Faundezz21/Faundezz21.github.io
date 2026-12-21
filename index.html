@@ -620,11 +620,15 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 16px; color: var(--text); }
   .edu-list { border-bottom: 1px solid var(--border); }
-  .edu-row { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 26px 0; border-top: 1px solid var(--border); align-items: baseline; }
+  .edu-row { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 26px 0; border-top: 1px solid var(--border); align-items: center; }
   .edu-row::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--red); transition: width .5s cubic-bezier(.2,.7,.2,1); }
   .edu-row:hover::before { width: 100%; }
   .edu-row .yr { font-size: 14px; color: var(--muted); }
-  .edu-row .yr.ok { color: var(--green); }
+  .edu-row .yr.ok { color: var(--green); font-weight: 500; }
+  .edu-main { display: flex; align-items: flex-start; gap: 14px; }
+  .edu-ico { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-2); margin-top: 2px; transition: border-color .25s, color .25s; }
+  .edu-row:hover .edu-ico { border-color: var(--red); color: var(--text); }
+  .edu-ico svg { width: 19px; height: 19px; }
   .edu-row h3 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; }
   .edu-row p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
   @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:nth-child(3) { padding-left: 0; border-left: 0; } .facts div:nth-child(n+3) { margin-top: 18px; } }
@@ -1422,9 +1426,9 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         <p>UCSC, enseñanza media técnica en telecomunicaciones y certificaciones profesionales de Google.</p>
       </div>
       <div class="edu-list">
-        <div class="edu-row"><span class="yr ok">Egresado</span><div><h3>Ingeniería de Ejecución en Informática</h3><p>Universidad Católica de la Santísima Concepción</p></div></div>
-        <div class="edu-row"><span class="yr ok">Titulado</span><div><h3>Técnico Universitario Analista de Sistemas y Programador de Dispositivos Informáticos</h3><p>Universidad Católica de la Santísima Concepción</p></div></div>
-        <div class="edu-row"><span class="yr ok">Titulado · 2018 – 2020</span><div><h3>Técnico de Nivel Medio en Telecomunicaciones</h3><p>Colegio Tecnológico Darío Salas · Telecomunicaciones y antenas · Nota 6,7</p></div></div>
+        <div class="edu-row"><span class="yr ok">Egresado</span><div class="edu-main"><span class="edu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></span><div><h3>Ingeniería de Ejecución en Informática</h3><p>Universidad Católica de la Santísima Concepción</p></div></div></div>
+        <div class="edu-row"><span class="yr ok">Titulado</span><div class="edu-main"><span class="edu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><div><h3>Técnico Universitario Analista de Sistemas y Programador de Dispositivos Informáticos</h3><p>Universidad Católica de la Santísima Concepción</p></div></div></div>
+        <div class="edu-row"><span class="yr ok">Titulado · 2018 – 2020</span><div class="edu-main"><span class="edu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.4M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.4"/><circle cx="12" cy="12" r="2"/></svg></span><div><h3>Técnico de Nivel Medio en Telecomunicaciones</h3><p>Colegio Tecnológico Darío Salas · Telecomunicaciones y antenas · Nota 6,7</p></div></div></div>
       </div>
 
       <h3 class="cert-head"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.4 14.2a7.2 7.2 0 0 1 0-4.4V6.7H1.4a12 12 0 0 0 0 10.6l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.7l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg><span>Certificaciones profesionales · Google</span></h3>
