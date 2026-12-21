@@ -37,7 +37,7 @@
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -75,7 +75,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -121,7 +121,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -259,7 +259,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -1183,7 +1183,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
           <figure class="preview" aria-label="Captura del panel principal de MediVortex">
             <div class="win">
               <div class="win-bar"><i></i><i></i><i></i><span>medivortex / panel de control</span></div>
-              <img class="win-shot" src="https://raw.githubusercontent.com/Faundezz21/MediVortex/main/docs/captura.webp" onerror="this.onerror=null;this.src='assets/projects/medivortex.webp'" alt="Panel principal de MediVortex con inventario valorizado, alertas FEFO, cuarentena y pedidos" width="1440" height="900" loading="lazy" decoding="async">
+              <img class="win-shot" src="https://raw.githubusercontent.com/Faundezz21/MediVortex/main/docs/captura.webp" onerror="this.onerror=null;this.src='assets/projects/medivortex.webp'" alt="Panel principal de MediVortex con inventario valorizado, alertas FEFO, cuarentena y pedidos" width="1440" height="900" decoding="async">
             </div>
             <figcaption>Captura real de la versión demo, con datos ficticios</figcaption>
           </figure>
@@ -1642,7 +1642,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -1994,7 +1994,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -3515,7 +3515,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
@@ -3527,7 +3527,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
 // aparicion de capturas, conteo de kpis e inclinacion 3d
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shots = document.querySelectorAll('.shot');
+  const shots = document.querySelectorAll('.shot, .preview');
   const fmt = (v, d) => v.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
 
   // cuenta desde cero hasta el valor escrito en cada kpi
@@ -3756,7 +3756,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
         el.hidden = !show;
         if (show) {
           el.classList.add('in');
-          el.querySelectorAll('[data-reveal]').forEach(c => c.classList.add('in'));
+          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
       if (ghBlock) ghBlock.hidden = f === 'exp';
