@@ -3359,6 +3359,28 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
   const CACHE_KEY = 'gh_repos_' + USER;
   const TTL = 30 * 60 * 1000;
   const FEATURED = new Set(['medivortex', 'proyecto_drogueria', 'vortex_booking', 'vortes_insight', 'vortex_core', 'coreblaze', 'v-screen', 'cart-go', USER.toLowerCase(), `${USER.toLowerCase()}.github.io`]);
+  const REPO_DESC = {
+    rabeat: {
+      es: 'App Android nativa de nutrición, ayuno intermitente y entrenamiento con análisis de comidas por IA (Gemini), escáner de códigos de barras y Firebase.',
+      en: 'Native Android nutrition, intermittent fasting and workout app with AI meal analysis (Gemini), barcode scanner and Firebase sync.'
+    },
+    vortexdesk: {
+      es: 'Mesa de ayuda y gestión de tickets local y portable con eventos en tiempo real (SSE), Next.js, TypeScript, Prisma y PostgreSQL.',
+      en: 'Portable local helpdesk and ticket management system with real-time events (SSE), Next.js, TypeScript, Prisma and PostgreSQL.'
+    },
+    vortexerp: {
+      es: 'ERP de logística, bodegas, inventario por lotes (FEFO), compras, despachos, flota, tesorería y kardex con Laravel 13, React y MySQL.',
+      en: 'Logistics, warehouse and batch inventory (FEFO) ERP covering purchasing, dispatch, fleet, treasury and kardex with Laravel 13, React and MySQL.'
+    },
+    droid_core: {
+      es: 'Herramienta de escritorio para Windows (sin root) para optimizar teléfonos Android por USB en segundos mediante ADB.',
+      en: 'Root-free Windows desktop utility to optimize Android phones over USB in seconds via ADB.'
+    },
+    vortexos: {
+      es: 'Launcher personalizado de alto rendimiento a 60 fps para Android TV / Google TV con centro de control, clima y fondos.',
+      en: 'High-performance 60 fps custom launcher for Android TV / Google TV with quick control center, weather and wallpapers.'
+    }
+  };
   const isEn = window.__lang === 'en';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -3394,7 +3416,9 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
     }
 
     grid.innerHTML = list.map(r => {
-      const desc = r.description ? esc(r.description) : (isEn ? 'Open source repository on GitHub.' : 'Repositorio open source en GitHub.');
+      const fb = REPO_DESC[r.name.toLowerCase()];
+      const rawDesc = r.description || (fb ? fb[isEn ? 'en' : 'es'] : '');
+      const desc = rawDesc ? esc(rawDesc) : (isEn ? 'Open source repository on GitHub.' : 'Repositorio open source en GitHub.');
       const lang = r.language ? `<span class="gh-lang">${esc(r.language)}</span>` : '<span></span>';
       const stars = r.stargazers_count > 0 ? `★ ${r.stargazers_count}` : '';
       const updated = fmtDate(r.pushed_at);
@@ -3411,11 +3435,22 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
             </div>
             <span class="gh-stats">${stars}</span>
           </div>
-          <p>${desc}</p>
+          <p data-readme-desc="${rawDesc ? '' : `${base}/README.md`}">${desc}</p>
         </div>
         <div class="gh-foot">${lang}<span>${isEn ? 'Updated' : 'Actualizado'} ${esc(updated)}</span></div>
       </a>`;
     }).join('');
+
+    // si un repo futuro no tiene descripcion en github, toma el primer parrafo de su readme
+    grid.querySelectorAll('p[data-readme-desc]').forEach(p => {
+      const url = p.dataset.readmeDesc;
+      if (!url) return;
+      fetch(url).then(res => res.ok ? res.text() : '').then(md => {
+        if (!md) return;
+        const line = md.split(/\r?\n/).map(s => s.trim()).find(s => s && !s.startsWith('#') && !s.startsWith('<') && !s.startsWith('!') && !s.startsWith('[!') && !s.startsWith('-') && !s.startsWith('|'));
+        if (line) p.textContent = line.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '');
+      }).catch(() => {});
+    });
 
     // intenta rutas estandar de logo en el repo y deja el monograma si no existe
     const LOGOS = ['assets/logo.png', 'assets/img/logo.svg', 'assets/img/logo.png', 'docs/logo.svg', 'docs/logo.png', 'logo.svg', 'logo.png'];
