@@ -12,23 +12,16 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'en' || q === 'es') { l = q; localStorage.setItem('lang', q); } else l = localStorage.getItem('lang');
   } catch (e) {}
-  if (l !== 'en' && l !== 'es') {
-    // espanol si algun idioma del navegador es espanol o la zona horaria es de un pais hispanohablante
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    const hisp = /^(America\/(Santiago|Punta_Arenas|Argentina\/.+|Buenos_Aires|Bogota|Lima|Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Hermosillo|Mazatlan|Tijuana|Caracas|La_Paz|Asuncion|Montevideo|Guayaquil|Panama|Costa_Rica|Guatemala|El_Salvador|Tegucigalpa|Managua|Santo_Domingo|Havana|Puerto_Rico)|Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|Pacific\/Easter)$/;
-    l = (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent) || langs.some(x => /^es\b/i.test(x)) || hisp.test(tz)) ? 'es' : 'en';
-  }
+  if (l !== 'en' && l !== 'es') l = (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent) || /^es\b/i.test(navigator.language || 'es')) ? 'es' : 'en';
   window.__lang = l; h.lang = l;
   if (l === 'en') { h.classList.add('i18n-wait'); setTimeout(() => h.classList.remove('i18n-wait'), 1500); }
 })();
 </script>
 <style>html.i18n-wait body { visibility: hidden; }</style>
 <title>Cristóbal Faúndez · Desarrollador Full Stack e Ingeniero en Informática | Concepción, Chile</title>
-<meta name="description" content="Portafolio de Cristóbal Faúndez, Ingeniero de Ejecución en Informática (e) y desarrollador full stack en la Región del Biobío, Chile. Arquitectura de software, bases de datos, APIs REST con .NET, Angular y Laravel, y análisis de datos con Power BI.">
+<meta name="description" content="Portafolio de Cristóbal Faúndez, Egresado de Ingeniería de Ejecución en Informática y desarrollador full stack en la Región del Biobío, Chile. Arquitectura de software, bases de datos, APIs REST con .NET, Angular y Laravel, y análisis de datos con Power BI.">
 <meta property="og:title" content="Cristóbal Faúndez · Desarrollador Full Stack e Ingeniero en Informática">
-<meta property="og:description" content="Ingeniero de Ejecución en Informática (e) y desarrollador full stack: arquitectura de software, bases de datos, APIs REST, aplicaciones web y análisis de datos.">
+<meta property="og:description" content="Egresado de Ingeniería de Ejecución en Informática y desarrollador full stack: arquitectura de software, bases de datos, APIs REST, aplicaciones web y análisis de datos.">
 <meta name="color-scheme" content="light dark">
 <script>
 // aplica el tema guardado antes de pintar la pagina
@@ -60,7 +53,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
  "alternateName": "Cristóbal Faúndez",
  "jobTitle": "Desarrollador Full Stack",
  "hasOccupation": {"@type": "Occupation", "name": "Ingeniero de Ejecución en Informática"},
- "description": "Ingeniero de Ejecución en Informática (e), Desarrollador Full Stack y Analista de Sistemas: arquitectura de software, APIs REST con .NET, Angular y Laravel, bases de datos y análisis de datos con Power BI.",
+ "description": "Egresado de Ingeniería de Ejecución en Informática, Desarrollador Full Stack y Analista de Sistemas: arquitectura de software, APIs REST con .NET, Angular y Laravel, bases de datos y análisis de datos con Power BI.",
  "url": "https://cfdevelopment.cl/",
  "image": "https://cfdevelopment.cl/assets/foto.webp",
  "email": "mailto:cristobalfaundez21@gmail.com",
@@ -172,7 +165,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 <meta property="og:image:alt" content="Cristóbal Faúndez, Desarrollador Full Stack y Analista de Sistemas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cristóbal Faúndez · Desarrollador Full Stack e Ingeniero en Informática">
-<meta name="twitter:description" content="Ingeniero de Ejecución en Informática (e) y desarrollador full stack: arquitectura de software, bases de datos, APIs REST, aplicaciones web y análisis de datos.">
+<meta name="twitter:description" content="Egresado de Ingeniería de Ejecución en Informática y desarrollador full stack: arquitectura de software, bases de datos, APIs REST, aplicaciones web y análisis de datos.">
 <meta name="twitter:image" content="https://cfdevelopment.cl/assets/og-image.png">
 <meta name="author" content="Cristóbal Faúndez">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -557,6 +550,24 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     .project.lead { padding: 0 0 48px; }
   }
 
+  /* ---------- repositorios dinamicos de github ---------- */
+  .gh-block { margin-top: 56px; }
+  .gh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .gh-head h3 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.05; }
+  .gh-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .gh-all { font-size: 14px; color: var(--text); text-decoration: underline 1px var(--red); text-underline-offset: 4px; white-space: nowrap; }
+  .gh-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) { .gh-grid { grid-template-columns: repeat(2, 1fr); } }
+  .gh-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .25s, transform .25s; }
+  .gh-card:hover { border-color: var(--red); transform: translateY(-2px); }
+  .gh-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .gh-card h4 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--text); word-break: break-word; }
+  .gh-stats { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .gh-card p { margin: 8px 0 0; font-size: 15px; color: var(--text-2); line-height: 1.5; }
+  .gh-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .gh-lang { display: inline-flex; align-items: center; gap: 7px; color: var(--text-2); }
+  .gh-lang::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
   /* ---------- franja de tecnologías ---------- */
   .marquee { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
@@ -842,6 +853,9 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   .foot-social a:hover { color: #fff; background: var(--red); border-color: var(--red); transform: translateY(-4px); }
   .foot-social a[aria-label="WhatsApp"]:hover { background: #25d366; border-color: #25d366; }
   .foot-bottom { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 32px; font-size: 13px; color: var(--faint); }
+  .foot-made { display: inline-flex; align-items: center; gap: 7px; }
+  .foot-gh { display: inline-flex; align-items: center; color: var(--muted); transition: color .2s; }
+  .foot-gh:hover { color: var(--red); }
   .to-top { display: inline-flex; align-items: center; gap: 10px; background: none; border: 1px solid var(--border-strong); color: var(--muted); font: 500 13px Barlow, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: color .2s, border-color .2s; }
   .to-top svg { width: 15px; height: 15px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
   .to-top:hover { color: var(--text); border-color: var(--red); }
@@ -854,12 +868,11 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     .orb-core { width: 82px; height: 82px; }
     .foot-mid { grid-template-columns: 1fr; margin-top: 48px; }
     .foot-mail { flex-wrap: wrap; font-size: 17px; }
-    .foot-made { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .foot-kicker i, .orb-ring { animation: none; }  }
 
   /* ---------- firma ---------- */
-  .sig { display: block; width: min(430px, 80%); height: auto; margin: -22px 0 -4px 30%; transform: rotate(-5deg); overflow: visible; pointer-events: none; }
+  .sig { display: block; width: min(430px, 80%); height: auto; margin: -40px 0 -10px 30%; transform: rotate(-5deg); overflow: visible; pointer-events: none; }
   .sig text {
     font-family: "Mrs Saint Delafield", cursive; font-size: 104px;
     fill: transparent; stroke: var(--text); stroke-width: 1.1; stroke-dasharray: 2400; stroke-dashoffset: 2400;
@@ -978,10 +991,10 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         <div class="status rise"><i></i>Disponible · remoto, híbrido o presencial</div>
         <h1 class="rise d2">Cristóbal<span>Faúndez</span></h1>
         <svg class="sig" id="sigHero" viewBox="0 0 520 160" role="img" aria-label="Firma de Cristóbal Faúndez">
-          <text x="14" y="98">Cristobal Faundez</text>
-          <path d="M34 150 C 150 138, 290 156, 418 134"/>
+          <text x="14" y="98">Cristóbal Faúndez</text>
+          <path d="M40 134 C 160 118, 320 142, 505 110"/>
         </svg>
-        <p class="role rise d3">Ingeniero de Ejecución en Informática (e) <b>/</b> Desarrollador Full Stack</p>
+        <p class="role rise d3">Egresado de Ingeniería de Ejecución en Informática <b>/</b> Desarrollador Full Stack</p>
         <p class="intro rise d3">Diseño y construyo sistemas completos: arquitectura, base de datos, APIs e interfaz, hasta dejarlos en producción. También transformo datos en reportes útiles con Power BI.</p>
         <div class="actions rise d4">
           <a class="btn primary" href="#proyectos">Ver proyectos</a>
@@ -1003,7 +1016,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
       <dl class="facts rise d4">
         <div><dt>Ubicación</dt><dd>Concepción y Cabrero, Biobío</dd></div>
         <div><dt>Título</dt><dd>Analista de Sistemas, UCSC</dd></div>
-        <div><dt>Carrera</dt><dd>Ingeniería de Ejecución en Informática · último año</dd></div>
+        <div><dt>Carrera</dt><dd>Ingeniería de Ejecución en Informática · egresado</dd></div>
         <div><dt>Certificaciones</dt><dd>8 de Google: datos, BI, PM e IT</dd></div>
       </dl>
     </div>
@@ -1099,7 +1112,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         <article class="row" id="p-core" data-cursor="Ver repo" data-href="https://github.com/Faundezz21/Vortex_Core">
           <div class="row-side">
             <img class="row-icon blue" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E %3Cdefs%3E %3ClinearGradient id='a-tile' x1='0' y1='0' x2='0' y2='1'%3E %3Cstop offset='0' stop-color='%23111c31'/%3E%3Cstop offset='1' stop-color='%23070d18'/%3E %3C/linearGradient%3E %3ClinearGradient id='a-l' x1='0' y1='0' x2='1' y2='1'%3E %3Cstop offset='0' stop-color='%230a6cff'/%3E%3Cstop offset='1' stop-color='%230047c2'/%3E %3C/linearGradient%3E %3ClinearGradient id='a-r' x1='1' y1='0' x2='0' y2='1'%3E %3Cstop offset='0' stop-color='%235ff6ff'/%3E%3Cstop offset='1' stop-color='%2300c2ff'/%3E %3C/linearGradient%3E %3C/defs%3E %3Crect x='16' y='16' width='480' height='480' rx='116' fill='url(%23a-tile)'/%3E %3Crect x='18' y='18' width='476' height='476' rx='114' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='4'/%3E %3Cpath d='M120 132 H214 C226 132 236 139 240 150 L292 300 L256 392 Z' fill='url(%23a-l)'/%3E %3Cpath d='M392 132 H298 C286 132 276 139 272 150 L220 300 L256 392 C300 372 352 300 392 132 Z' fill='url(%23a-r)'/%3E %3C/svg%3E" alt="" width="56" height="56">
-            <span class="kind">Proyecto personal · Open source · v7.10.1</span>
+            <span class="kind">Proyecto personal · Open source · <span id="coreVer">v7.10.1</span></span>
             <span class="org"><a href="https://github.com/Faundezz21/Vortex_Core" target="_blank" rel="noopener">GitHub ↗</a></span>
           </div>
           <div class="row-main">
@@ -1219,6 +1232,17 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         </article>
 
       </div>
+
+      <div class="gh-block" id="ghBlock">
+        <div class="gh-head">
+          <div>
+            <h3>Más en GitHub</h3>
+            <p id="ghMeta">Repositorios públicos actualizados automáticamente desde GitHub.</p>
+          </div>
+          <a class="gh-all" href="https://github.com/Faundezz21?tab=repositories" target="_blank" rel="noopener">Ver perfil completo ↗</a>
+        </div>
+        <div class="gh-grid" id="ghGrid" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
@@ -1248,7 +1272,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
         <p>UCSC, enseñanza media técnica en telecomunicaciones y certificaciones profesionales de Google.</p>
       </div>
       <div class="edu-list">
-        <div class="edu-row"><span class="yr">En curso · último año</span><div><h3>Ingeniería de Ejecución en Informática</h3><p>Universidad Católica de la Santísima Concepción</p></div></div>
+        <div class="edu-row"><span class="yr ok">Egresado</span><div><h3>Ingeniería de Ejecución en Informática</h3><p>Universidad Católica de la Santísima Concepción</p></div></div>
         <div class="edu-row"><span class="yr ok">Titulado</span><div><h3>Técnico Universitario Analista de Sistemas y Programador de Dispositivos Informáticos</h3><p>Universidad Católica de la Santísima Concepción</p></div></div>
         <div class="edu-row"><span class="yr ok">Titulado · 2018 – 2020</span><div><h3>Técnico de Nivel Medio en Telecomunicaciones</h3><p>Colegio Tecnológico Darío Salas · Telecomunicaciones y antenas · Nota 6,7</p></div></div>
         <div class="edu-row"><span class="yr">Certificado profesional · Google</span><div><h3>Google Data Analytics</h3><p>SQL, R, Tableau, hojas de cálculo y visualización de datos · Coursera, 2026</p></div></div>
@@ -1350,8 +1374,8 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     <div class="wrap contact-grid">
       <div class="contact-intro">
         <svg class="sig small" id="sigFoot" viewBox="0 0 520 160" aria-hidden="true">
-          <text x="14" y="98">Cristobal Faundez</text>
-          <path d="M34 150 C 150 138, 290 156, 418 134"/>
+          <text x="14" y="98">Cristóbal Faúndez</text>
+          <path d="M40 134 C 160 118, 320 142, 505 110"/>
         </svg>
         <h2>Trabajemos juntos</h2>
         <p>Si tienes un proyecto o una vacante, escríbeme. Tengo disponibilidad inmediata y respondo en menos de 24 horas.</p>
@@ -1435,7 +1459,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 
   <div class="wrap foot-bottom">
     <span>© <span id="year">2026</span> Cristóbal Faúndez</span>
-    <span class="foot-made">Hecho a mano en el Biobío, Chile</span>
+    <span class="foot-made">Desarrollado por Faundezz21 <a class="foot-gh" href="https://github.com/Faundezz21" target="_blank" rel="noopener" aria-label="GitHub de Faundezz21"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a></span>
     <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">Volver arriba
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
     </button>
@@ -1480,10 +1504,16 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Cambiar a tema oscuro": "Switch to dark theme",
 "Cambiar a tema claro": "Switch to light theme",
 "Carrera": "Program",
-"Ingeniería de Ejecución en Informática · último año": "Computer Engineering · final year",
-"En curso · último año": "In progress · final year",
+"Ingeniería de Ejecución en Informática · egresado": "Computer Engineering · graduate",
+"Egresado": "Graduate",
 "Cristóbal Faúndez con su título de la UCSC": "Cristóbal Faúndez holding his UCSC diploma",
-"Ingeniero de Ejecución en Informática (e)": "Computer Engineer (final year)",
+"Egresado de Ingeniería de Ejecución en Informática": "Computer Engineering Graduate",
+"Ingeniero de Ejecución en Informática (e)": "Computer Engineer (graduate)",
+"Proyecto personal · Open source ·": "Personal project · Open source ·",
+"Desarrollado por Faundezz21": "Developed by Faundezz21",
+"Más en GitHub": "More on GitHub",
+"Repositorios públicos actualizados automáticamente desde GitHub.": "Public repositories synced automatically from GitHub.",
+"Ver perfil completo ↗": "View full profile ↗",
 "Proyectos": "Projects",
 "Tecnologías": "Tech stack",
 "Formación": "Education",
@@ -1518,7 +1548,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Título": "Degree",
 "Analista de Sistemas, UCSC": "Systems Analyst, UCSC",
 "Estudios": "Studies",
-"Ingeniería en Informática, 4° año": "Computer Engineering, 4th year",
+"Egresado de Ingeniería de Ejecución en Informática": "Computer Engineering graduate",
 "Certificaciones": "Certifications",
 "8 de Google: datos, BI, PM e IT": "8 from Google: data, BI, PM & IT",
 "Proyectos y experiencia": "Projects & experience",
@@ -1600,7 +1630,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Herramientas": "Tools",
 "Trabajo diario": "Daily work",
 "UCSC, enseñanza media técnica en telecomunicaciones y certificaciones profesionales de Google.": "UCSC, technical high school in telecommunications and Google professional certificates.",
-"En curso · 4° año": "In progress · 4th year",
+"Egresado de la carrera": "Program graduate",
 "Ingeniería de Ejecución en Informática": "Computer Engineering (Ingeniería de Ejecución en Informática)",
 "Universidad Católica de la Santísima Concepción": "Universidad Católica de la Santísima Concepción (Chile)",
 "Titulado": "Graduated",
@@ -1745,7 +1775,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   if (lang !== 'en') return;
   document.title = 'Cristóbal Faúndez · Full Stack Developer & Computer Engineer | Chile';
   const md = document.querySelector('meta[name="description"]');
-  if (md) md.content = "Portfolio of Cristóbal Faúndez, Computer Engineer (final year) and full stack developer in Biobío, Chile. Software architecture, databases, REST APIs with .NET, Angular and Laravel, and data analysis with Power BI.";
+  if (md) md.content = "Portfolio of Cristóbal Faúndez, Computer Engineer (graduate) and full stack developer in Biobío, Chile. Software architecture, databases, REST APIs with .NET, Angular and Laravel, and data analysis with Power BI.";
   const ATTR = ['placeholder', 'aria-label', 'alt', 'title', 'data-cursor'];
   const tx = n => {
     const v = n.nodeValue, k = v.replace(/\s+/g, ' ').trim();
@@ -3313,6 +3343,111 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
     });
     s.addEventListener('pointerleave', () => { s.style.setProperty('--rx', '0deg'); s.style.setProperty('--ry', '0deg'); });
   });
+})();
+
+// sincroniza repositorios publicos de github con cache local
+(() => {
+  const grid = document.getElementById('ghGrid');
+  const meta = document.getElementById('ghMeta');
+  const block = document.getElementById('ghBlock');
+  if (!grid || !block) return;
+
+  const USER = 'Faundezz21';
+  const CACHE_KEY = 'gh_repos_' + USER;
+  const TTL = 30 * 60 * 1000;
+  const FEATURED = new Set(['medivortex', 'vortex_booking', 'vortes_insight', 'vortex_core', 'coreblaze', 'v-screen', 'cart-go', USER.toLowerCase(), `${USER.toLowerCase()}.github.io`]);
+  const isEn = window.__lang === 'en';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const fmtDate = iso => {
+    try {
+      return new Intl.DateTimeFormat(isEn ? 'en-US' : 'es-CL', { month: 'short', year: 'numeric' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  };
+
+  const render = repos => {
+    const clean = repos.filter(r => !r.fork && !r.archived);
+    const byName = new Map(clean.map(r => [r.name.toLowerCase(), r]));
+
+    // actualiza estrellas en proyectos destacados si ya tienen en github
+    document.querySelectorAll('.row[data-href*="github.com/' + USER + '/"]').forEach(row => {
+      const name = row.dataset.href.split('/').pop().toLowerCase();
+      const info = byName.get(name);
+      const org = row.querySelector('.row-side .org a');
+      if (info && info.stargazers_count > 0 && org && !org.dataset.starred) {
+        org.dataset.starred = '1';
+        org.textContent = `${org.textContent} · ★ ${info.stargazers_count}`;
+      }
+    });
+
+    const extra = clean.filter(r => !FEATURED.has(r.name.toLowerCase()));
+    const list = (extra.length ? extra : clean).slice(0, 6);
+    if (!list.length) { block.style.display = 'none'; return; }
+
+    if (meta) {
+      meta.textContent = isEn
+        ? `${clean.length} public repositories · synced from GitHub`
+        : `${clean.length} repositorios públicos · sincronizados desde GitHub`;
+    }
+
+    grid.innerHTML = list.map(r => {
+      const desc = r.description ? esc(r.description) : (isEn ? 'Open source repository on GitHub.' : 'Repositorio open source en GitHub.');
+      const lang = r.language ? `<span class="gh-lang">${esc(r.language)}</span>` : '<span></span>';
+      const stars = r.stargazers_count > 0 ? `★ ${r.stargazers_count}` : '';
+      const updated = fmtDate(r.pushed_at);
+      return `<a class="gh-card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <div>
+          <div class="gh-card-top"><h4>${esc(r.name)}</h4><span class="gh-stats">${stars}</span></div>
+          <p>${desc}</p>
+        </div>
+        <div class="gh-foot">${lang}<span>${isEn ? 'Updated' : 'Actualizado'} ${esc(updated)}</span></div>
+      </a>`;
+    }).join('');
+  };
+
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && Array.isArray(cached.data) && Date.now() - cached.ts < TTL) {
+        render(cached.data);
+        return;
+      }
+    }
+  } catch (e) {}
+
+  fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`, {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error('invalid');
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+      render(data);
+    })
+    .catch(() => {
+      if (grid.children.length === 0) block.style.display = 'none';
+    });
+
+  // actualiza la ultima version de VortexCore Hub desde github releases
+  const verEl = document.getElementById('coreVer');
+  if (verEl) {
+    const V_KEY = 'gh_core_ver';
+    try {
+      const cached = JSON.parse(localStorage.getItem(V_KEY) || 'null');
+      if (cached && cached.tag && Date.now() - cached.ts < TTL) { verEl.textContent = cached.tag; return; }
+    } catch (e) {}
+    fetch(`https://api.github.com/repos/${USER}/Vortex_Core/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        verEl.textContent = rel.tag_name;
+        try { localStorage.setItem(V_KEY, JSON.stringify({ ts: Date.now(), tag: rel.tag_name })); } catch (e) {}
+      })
+      .catch(() => {});
+  }
 })();
 </script>
 </body>
