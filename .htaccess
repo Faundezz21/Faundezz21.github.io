@@ -48,7 +48,7 @@ AddType application/manifest+json .webmanifest
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
-# bloquea archivos internos del repositorio
-<FilesMatch "^(README\.md|\.git.*)$">
+# bloquea archivos internos del repositorio y despliegue
+<FilesMatch "^(README\.md|\.git.*|\.ftp-deploy-sync-state\.json|\.ftpquota)$">
   Require all denied
 </FilesMatch>
