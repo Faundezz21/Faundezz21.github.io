@@ -617,7 +617,8 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     .hero-photo::after { display: none; }
     .hero-photo img { object-position: 50% 0; transform: scale(1.9); transform-origin: 50% 12%; }
   }
-  .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
+  .facts dt { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--faint); margin-bottom: 4px; }
+  .facts dt svg { width: 14px; height: 14px; color: var(--red); flex: none; }
   .facts dd { margin: 0; font-size: 16px; color: var(--text); }
   .edu-list { border-bottom: 1px solid var(--border); }
   .edu-row { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 26px 0; border-top: 1px solid var(--border); align-items: center; }
@@ -1151,10 +1152,10 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
       </figure>
 
       <dl class="facts rise d4">
-        <div><dt>Ubicación</dt><dd>Concepción y Cabrero, Biobío</dd></div>
-        <div><dt>Título</dt><dd>Analista de Sistemas, UCSC</dd></div>
-        <div><dt>Carrera</dt><dd>Ingeniería de Ejecución en Informática · egresado</dd></div>
-        <div><dt>Certificaciones</dt><dd>8 de Google: datos, BI, PM e IT</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ubicación</dt><dd>Concepción y Cabrero, Biobío</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>Título</dt><dd>Analista de Sistemas, UCSC</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>Carrera</dt><dd>Ingeniería de Ejecución en Informática · egresado</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4l-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2Z"/></svg>Certificaciones</dt><dd>8 de Google: datos, BI, PM e IT</dd></div>
       </dl>
     </div>
   </div>
