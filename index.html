@@ -748,7 +748,12 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   .lead-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .lead-brand .row-icon { margin: 0; width: 48px; height: 48px; }
   .lead-brand .meta { margin: 0; }
-  .lead-link { margin-top: 18px !important; font-size: 15px; }
+  .lead-link { margin-top: 18px !important; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .demo-bar { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .demo-btn { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: var(--red); color: #fff !important; font: 600 14px Barlow, sans-serif; text-decoration: none !important; box-shadow: 0 10px 24px -10px rgba(229,36,59,.75); transition: transform .2s, filter .2s; }
+  .demo-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .demo-btn i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.28); }
+  .demo-note { font-size: 13px; color: var(--muted); }
   .win-shot { display: block; width: 100%; height: auto; }
   .shot { margin: 24px 0 0; max-width: 680px; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; background: #0c0c10; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .2s; }
   .row:hover .shot { border-color: color-mix(in srgb, var(--text) 18%, transparent); }
@@ -1210,7 +1215,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
               <li>Actas y guías en PDF con firma digital, etiquetas QR, carga desde Excel y roles por módulo</li>
             </ul>
             <div class="tags"><span>Laravel</span><span>PHP 8.4</span><span>MySQL</span><span>Tailwind CSS</span><span>Alpine.js</span><span>Three.js</span></div>
-            <p class="lead-link"><a href="https://medivortex.cfdevelopment.cl" target="_blank" rel="noopener">Probar demo en vivo ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Faundezz21/MediVortex" target="_blank" rel="noopener">Ver repositorio en GitHub ↗</a></p>
+            <p class="lead-link"><a class="demo-btn" href="https://medivortex.cfdevelopment.cl" target="_blank" rel="noopener"><i aria-hidden="true"></i>Probar demo en vivo ↗</a><a href="https://github.com/Faundezz21/MediVortex" target="_blank" rel="noopener">Ver repositorio en GitHub ↗</a><span class="demo-note">Acceso con 1 clic</span></p>
           </div>
 
           <figure class="preview" aria-label="Captura de MediVortex">
@@ -1389,6 +1394,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
               <li>Administración de bases de datos, servidores, redes y soporte técnico N1/N2</li>
             </ul>
             <div class="tags"><span>Laravel 13</span><span>React</span><span>TypeScript</span><span>MySQL</span><span>Docker</span><span>Infraestructura</span></div>
+            <div class="demo-bar"><a class="demo-btn" href="https://vortexerp.cfdevelopment.cl" target="_blank" rel="noopener"><i aria-hidden="true"></i>Probar demo en vivo ↗</a><span class="demo-note">Acceso con 1 clic</span></div>
             <figure class="shot">
               <div class="win-bar"><i></i><i></i><i></i><span>vortexerp / operaciones</span></div>
               <img src="assets/projects/viaterra-vortexerp.png" alt="VortexERP resumen de operaciones, alertas de reposición y kardex" width="1919" height="900" loading="lazy" decoding="async">
@@ -1796,6 +1802,9 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Mapa interactivo 2D y 3D de la bodega con ocupación en tiempo real": "Interactive 2D and 3D warehouse map with real-time occupancy",
 "Actas y guías en PDF con firma digital, etiquetas QR, carga desde Excel y roles por módulo": "PDF reports and dispatch notes with digital signatures, QR labels, Excel imports and per-module roles",
 "Probar demo en vivo ↗": "Try live demo ↗",
+"Acceso con 1 clic": "1-click demo access",
+"Demo en vivo: MediVortex": "Live demo: MediVortex",
+"Demo en vivo: VortexERP": "Live demo: VortexERP",
 "Ver repositorio en GitHub ↗": "View repository on GitHub ↗",
 "medivortex / panel de control": "medivortex / dashboard",
 "Captura real de la versión demo, con datos ficticios": "Real screenshot of the demo version, with fictitious data",
@@ -2332,6 +2341,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
     ['Acciones', 'Jugar Asalto', I.play, () => { go('juego')(); setTimeout(() => document.getElementById('gStart')?.click(), 800); }, 'juego fps'],
     ['Enlaces', 'GitHub', I.ext, open('https://github.com/Faundezz21'), 'repositorios codigo'],
     ['Enlaces', 'LinkedIn', I.ext, open('https://www.linkedin.com/in/cristobal-fa%C3%BAndez-704b76323/'), 'perfil'],
+    ['Enlaces', 'Demo en vivo: MediVortex', I.ext, open('https://medivortex.cfdevelopment.cl'), 'medivortex demo vivo'],
+    ['Enlaces', 'Demo en vivo: VortexERP', I.ext, open('https://vortexerp.cfdevelopment.cl'), 'vortexerp demo vivo'],
     ['Enlaces', 'Repositorio de MediVortex', I.ext, open('https://github.com/Faundezz21/MediVortex'), 'github'],
     ['Enlaces', 'Repositorio de VortexCore Hub', I.ext, open('https://github.com/Faundezz21/Vortex_Core'), 'github'],
     ['Enlaces', 'Repositorio de CoreBlaze', I.ext, open('https://github.com/Faundezz21/CoreBlaze'), 'github'],
