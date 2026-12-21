@@ -2229,9 +2229,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
 (() => {
   // hora local de Chile
   const t = document.getElementById('navTime');
-  const fmt = new Intl.DateTimeFormat('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Santiago' });
-  const tick = () => { t.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 15000);
+  if (t) {
+    const fmt = new Intl.DateTimeFormat('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Santiago' });
+    const tick = () => { t.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 15000);
+  }
 
   // brillo en el borde de los enlaces que sigue al mouse
   const links = document.querySelector('.nav-links');
@@ -2371,7 +2373,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
   targets.forEach(el => { if (!el.matches('.sec-head, .row, .tech-row, .edu-row')) el.setAttribute('data-reveal', ''); });
   document.querySelectorAll('.facts > div').forEach((d, i) => d.style.setProperty('--d', (0.5 + i * .08) + 's'));
   document.querySelectorAll('.project.lead > *').forEach((d, i) => d.style.setProperty('--d', (i * .12) + 's'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .05, rootMargin: '0px 0px 40px 0px' });
   targets.forEach(el => io.observe(el));
   // contenido de las filas: entra con un leve desfase
   document.querySelectorAll('.row, .edu-row').forEach(r => {
