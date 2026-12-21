@@ -724,10 +724,11 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   .lead-brand .row-icon { margin: 0; width: 48px; height: 48px; }
   .lead-brand .meta { margin: 0; }
   .lead-link { margin-top: 18px !important; font-size: 15px; }
-  .win-shot { display: block; width: 100%; height: auto; }
+  .win-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
   .shot { margin: 24px 0 0; max-width: 680px; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; background: #0c0c10; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .2s; }
   .row:hover .shot { border-color: color-mix(in srgb, var(--text) 18%, transparent); }
   .shot img { display: block; width: 100%; height: auto; }
+  .shot:not(.tall) img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
   .shot.tall { max-width: 340px; }
 
   /* animaciones de capturas, graficos y etiquetas */
