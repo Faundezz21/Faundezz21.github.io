@@ -3358,7 +3358,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
   const USER = 'Faundezz21';
   const CACHE_KEY = 'gh_repos_' + USER;
   const TTL = 30 * 60 * 1000;
-  const FEATURED = new Set(['medivortex', 'vortex_booking', 'vortes_insight', 'vortex_core', 'coreblaze', 'v-screen', 'cart-go', USER.toLowerCase(), `${USER.toLowerCase()}.github.io`]);
+  const FEATURED = new Set(['medivortex', 'proyecto_drogueria', 'vortex_booking', 'vortes_insight', 'vortex_core', 'coreblaze', 'v-screen', 'cart-go', USER.toLowerCase(), `${USER.toLowerCase()}.github.io`]);
   const isEn = window.__lang === 'en';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -3418,7 +3418,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
     }).join('');
 
     // intenta rutas estandar de logo en el repo y deja el monograma si no existe
-    const LOGOS = ['assets/logo.png', 'docs/logo.svg', 'logo.svg'];
+    const LOGOS = ['assets/logo.png', 'assets/img/logo.svg', 'assets/img/logo.png', 'docs/logo.svg', 'docs/logo.png', 'logo.svg', 'logo.png'];
     grid.querySelectorAll('.gh-icon img').forEach(img => {
       img.addEventListener('error', () => {
         const i = Number(img.dataset.try || 0);
