@@ -16,37 +16,6 @@
   window.__lang = l; h.lang = l;
   if (l === 'en') { h.classList.add('i18n-wait'); setTimeout(() => h.classList.remove('i18n-wait'), 1500); }
 })();
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <style>html.i18n-wait body { visibility: hidden; }</style>
 <title>Cristóbal Faúndez · Desarrollador Full Stack e Ingeniero en Informática | Concepción, Chile</title>
@@ -57,37 +26,6 @@
 <script>
 // aplica el tema guardado antes de pintar la pagina
 try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
@@ -106,37 +44,6 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 <link rel="alternate" hreflang="x-default" href="https://cfdevelopment.cl/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Cristóbal Faúndez","alternateName":"CF Development","url":"https://cfdevelopment.cl/","inLanguage":["es-CL","en"]}
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <script type="application/ld+json">
 {
@@ -247,37 +154,6 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   "https://www.linkedin.com/in/cristobal-fa%C3%BAndez-704b76323/"
  ]
 }
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cfdevelopment.cl/">
@@ -1196,13 +1072,14 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 
       <div class="proj-tabs" role="tablist" aria-label="Filtrar proyectos">
         <button class="proj-tab on" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
+        <button class="proj-tab" type="button" data-filter="demo" role="tab" aria-selected="false">Demos en vivo</button>
         <button class="proj-tab" type="button" data-filter="web" role="tab" aria-selected="false">Web &amp; Sistemas</button>
         <button class="proj-tab" type="button" data-filter="data" role="tab" aria-selected="false">Desktop &amp; Datos</button>
         <button class="proj-tab" type="button" data-filter="exp" role="tab" aria-selected="false">Experiencia</button>
       </div>
 
       <div class="projects">
-        <article class="project lead proj-item" id="p-das" data-cat="web exp">
+        <article class="project lead proj-item" id="p-das" data-cat="web exp demo">
           <div>
             <div class="lead-brand"><img class="row-icon" src="assets/logos/medivortex.svg" alt="" width="56" height="56"><div class="meta"><span class="live">En producción</span><span>Sector salud</span></div></div>
             <h3>MediVortex</h3>
@@ -1227,7 +1104,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
           </figure>
         </article>
 
-        <article class="row proj-item" id="p-booking" data-cat="web" data-cursor="Ver repo" data-href="https://github.com/Faundezz21/Vortex_Booking">
+        <article class="row proj-item" id="p-booking" data-cat="web demo" data-cursor="Ver repo" data-href="https://github.com/Faundezz21/Vortex_Booking">
           <div class="row-side">
             <img class="row-icon" src="assets/logos/vortex-booking.svg" alt="" width="56" height="56">
             <span class="kind">Proyecto personal · Open source</span>
@@ -1379,7 +1256,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
           </div>
         </article>
 
-        <article class="row proj-item" data-cat="exp web">
+        <article class="row proj-item" data-cat="exp web demo">
           <div class="row-side">
             <img class="row-icon" src="assets/logos/vortexerp.svg" alt="" width="56" height="56">
             <span class="kind">Empresa</span>
@@ -1679,37 +1556,6 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   addEventListener('storage', e => { if (e.key === 'color-scheme') apply(e.newValue); });
   mq.addEventListener('change', notify);
 })();
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <script>
 // traduccion al ingles: diccionario aplicado a textos, atributos y contenido dinamico
@@ -1734,6 +1580,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Egresado": "Graduate",
 "Cristóbal Faúndez con su título de la UCSC": "Cristóbal Faúndez holding his UCSC diploma",
 "Todos": "All",
+"Demos en vivo": "Live demos",
 "Web & Sistemas": "Web & Systems",
 "Desktop & Datos": "Desktop & Data",
 "Experiencia": "Experience",
@@ -1805,6 +1652,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 "Probar demo en vivo ↗": "Try live demo ↗",
 "Acceso con 1 clic": "1-click demo access",
 "Demo en vivo: MediVortex": "Live demo: MediVortex",
+"Demo en vivo: Vortex Booking": "Live demo: Vortex Booking",
 "Demo en vivo: VortexERP": "Live demo: VortexERP",
 "Ver repositorio en GitHub ↗": "View repository on GitHub ↗",
 "medivortex / panel de control": "medivortex / dashboard",
@@ -2047,37 +1895,6 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     else ta(m.target);
   })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
   document.documentElement.classList.remove('i18n-wait');
-})();
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
 })();
 </script>
 <script>
@@ -2343,6 +2160,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     ['Enlaces', 'GitHub', I.ext, open('https://github.com/Faundezz21'), 'repositorios codigo'],
     ['Enlaces', 'LinkedIn', I.ext, open('https://www.linkedin.com/in/cristobal-fa%C3%BAndez-704b76323/'), 'perfil'],
     ['Enlaces', 'Demo en vivo: MediVortex', I.ext, open('https://medivortex.cfdevelopment.cl'), 'medivortex demo vivo'],
+    ['Enlaces', 'Demo en vivo: Vortex Booking', I.ext, open('https://booking.cfdevelopment.cl'), 'vortex booking reservas demo vivo'],
     ['Enlaces', 'Demo en vivo: VortexERP', I.ext, open('https://vortexerp.cfdevelopment.cl'), 'vortexerp demo vivo'],
     ['Enlaces', 'Repositorio de MediVortex', I.ext, open('https://github.com/Faundezz21/MediVortex'), 'github'],
     ['Enlaces', 'Repositorio de VortexCore Hub', I.ext, open('https://github.com/Faundezz21/Vortex_Core'), 'github'],
@@ -3581,37 +3399,6 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
   if (/[?&]debug/.test(location.search)) window.__fps = { get G() { return G; }, get state() { return state; }, begin, shoot, swapTo, killFoe, keys, solid, lineOfSight, setFiring: v => firing = v };
 })();
 
-// filtro por categoria en proyectos y experiencia
-(() => {
-  const tabs = document.querySelectorAll('.proj-tab');
-  const items = document.querySelectorAll('.proj-item');
-  const ghBlock = document.getElementById('ghBlock');
-  if (!tabs.length || !items.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      items.forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const show = f === 'all' || cats.includes(f);
-        el.hidden = !show;
-        if (show) {
-          el.classList.add('in');
-          el.classList.remove('pop');
-          void el.offsetWidth;
-          el.classList.add('pop');
-          el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
-        }
-      });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
-    });
-  });
-})();
 </script>
 <script>
 // aparicion de capturas, conteo de kpis e inclinacion 3d
@@ -3852,7 +3639,7 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
           el.querySelectorAll('[data-reveal], .shot, .preview').forEach(c => c.classList.add('in'));
         }
       });
-      if (ghBlock) ghBlock.hidden = f === 'exp';
+      if (ghBlock) ghBlock.hidden = f === 'exp' || f === 'demo';
     });
   });
 })();
