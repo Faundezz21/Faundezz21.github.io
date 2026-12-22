@@ -227,13 +227,14 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   :root:has(> head > meta[name="color-scheme"][content="dark"]) { --bg: var(--bg-dark); --surface: var(--surface-dark); --surface-solid: var(--surface-solid-dark); --border: var(--border-dark); --border-strong: var(--border-strong-dark); --text: var(--text-dark); --text-2: var(--text-2-dark); --muted: var(--muted-dark); --faint: var(--faint-dark); --red: var(--red-dark); --red-soft: var(--red-soft-dark); --green: var(--green-dark); --danger: var(--danger-dark); --topo-ink: var(--topo-ink-dark); }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: "Barlow", system-ui, sans-serif; font-size: 17px; line-height: 1.65;
     -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; }
+  a, button, .proj-tab, .row[data-href] { touch-action: manipulation; }
   :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
   .display { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
@@ -938,7 +939,7 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
   .rise.d2 { animation-delay: .08s; } .rise.d3 { animation-delay: .16s; } .rise.d4 { animation-delay: .24s; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .rise, .proj-item.pop { animation: none; } [data-reveal], .shot, .preview { transition: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 
   @media (max-width: 960px) {
     .hero .wrap, .project.lead, .edu { grid-template-columns: 1fr; gap: 40px; }
@@ -2082,7 +2083,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
     for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) found = s.id; }
     setActive(found);
   }
-  addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  let spyTick = false;
+  addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spy(); spyTick = false; }); } }, { passive: true });
   addEventListener('resize', () => moveInd(links.find(a => a.dataset.sec === current)));
   links.forEach(a => a.addEventListener('mouseenter', () => moveInd(a)));
   document.querySelector('.nav-links').addEventListener('mouseleave', () => moveInd(links.find(a => a.dataset.sec === current)));
@@ -2234,7 +2236,8 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
     wa.classList.toggle('show', past);
     if (past && !hinted) { hinted = true; wa.classList.add('hint'); setTimeout(() => wa.classList.remove('hint'), 3500); }
   };
-  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true }); update();
+  let waTick = false;
+  addEventListener('scroll', () => { if (!waTick) { waTick = true; requestAnimationFrame(() => { update(); waTick = false; }); } }, { passive: true }); update();
 })();
 
 /* ===== Animaciones al recorrer la página ===== */
@@ -2265,12 +2268,19 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
   if (reduce) return;
   // portada: el bloque principal se aleja suavemente al bajar
   const heroInner = document.querySelector('.hero .wrap > div:first-child');
-  addEventListener('scroll', () => requestAnimationFrame(() => {
-    const y = scrollY, h = innerHeight;
-    if (y > h * 1.2) return;
-    heroInner.style.transform = `translateY(${y * .18}px)`;
-    heroInner.style.opacity = String(Math.max(0, 1 - y / (h * .9)));
-  }), { passive: true });
+  let heroTick = false;
+  addEventListener('scroll', () => {
+    if (heroTick) return;
+    heroTick = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, h = innerHeight;
+      if (y <= h * 1.2) {
+        heroInner.style.transform = `translateY(${y * .18}px)`;
+        heroInner.style.opacity = String(Math.max(0, 1 - y / (h * .9)));
+      }
+      heroTick = false;
+    });
+  }, { passive: true });
   // botones magnéticos
   document.querySelectorAll('.btn.primary, .nav-cta, .wa-btn, .foot-orb').forEach(b => {
     b.classList.add('magnetic');
