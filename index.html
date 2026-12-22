@@ -474,20 +474,20 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
   }
 
   /* ---------- botón para subir ---------- */
-  .up { position: fixed; right: 30px; bottom: 98px; z-index: 60; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--border-strong); padding: 0; overflow: hidden;
-    background: color-mix(in srgb, var(--surface-solid) 90%, transparent); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: 0 12px 30px -12px rgba(0,0,0,.9);
-    opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1), border-color .25s; }
+  .up { position: fixed; right: 30px; bottom: 98px; z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
+    background: color-mix(in srgb, var(--surface-solid) 92%, transparent); color: var(--text); cursor: pointer; display: grid; place-items: center;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 12px 28px -10px rgba(0,0,0,.65);
+    opacity: 0; transform: translateY(16px) scale(.92); pointer-events: none; transition: opacity .35s, transform .4s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s; }
   .up.show { opacity: 1; transform: none; pointer-events: auto; }
-  .up-fill { position: absolute; inset: 0; background: linear-gradient(to top, rgba(229,36,59,.28), rgba(229,36,59,.08)); transform-origin: bottom; transform: scaleY(0); transition: transform .2s linear; }
-  .up-pct, .up-arrow { grid-area: 1 / 1; position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
-  .up-pct { font: 600 12px Barlow, sans-serif; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .up-arrow { width: 18px; height: 18px; opacity: 0; transform: translateY(14px); }
-  .up:hover, .up:focus-visible { border-color: var(--red); }
-  .up:hover .up-pct, .up:focus-visible .up-pct { opacity: 0; transform: translateY(-14px); }
-  .up:hover .up-arrow, .up:focus-visible .up-arrow { opacity: 1; transform: none; }
-  .up:hover .up-fill { transform: scaleY(1) !important; background: var(--red); }
+  .up-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+  .up-track { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+  .up-ring { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 132; stroke-dashoffset: 132; transition: stroke-dashoffset .12s linear, stroke .25s; }
+  .up-arrow { position: relative; width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .up:hover, .up:focus-visible { background: var(--red); color: #fff; transform: translateY(-3px); }
+  .up:hover .up-track, .up:focus-visible .up-track { stroke: transparent; }
+  .up:hover .up-ring, .up:focus-visible .up-ring { stroke: #fff; stroke-dashoffset: 0 !important; }
+  .up:hover .up-arrow, .up:focus-visible .up-arrow { transform: translateY(-2px); }
   .up.solo { bottom: 24px; }
-  @media (hover: none) { .up-pct { display: none; } .up-arrow { opacity: 1; transform: none; } }
   @media (max-width: 640px) { .up { right: 20px; bottom: 82px; width: 44px; height: 44px; } .up.solo { bottom: 16px; } }
 
   /* ---------- datos de portada y formación sin cajas ---------- */
@@ -1493,8 +1493,10 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 </main>
 
 <button class="up" id="upBtn" type="button" aria-label="Volver arriba">
-  <span class="up-fill" id="upFill" aria-hidden="true"></span>
-  <span class="up-pct" id="upPct" aria-hidden="true">0%</span>
+  <svg class="up-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="up-track" cx="24" cy="24" r="21"/>
+    <circle class="up-ring" id="upRing" cx="24" cy="24" r="21"/>
+  </svg>
   <svg class="up-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
 </button>
 <a class="wa" id="waBtn" href="https://wa.me/56979624790?text=Hola%20Crist%C3%B3bal%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
@@ -2311,13 +2313,14 @@ document.querySelectorAll('.row[data-href]').forEach(r => {
 
 /* ===== Botón flotante para subir, con el avance de lectura ===== */
 (() => {
-  const up = document.getElementById('upBtn'), pct = document.getElementById('upPct'), fill = document.getElementById('upFill'), wa = document.getElementById('waBtn');
+  const up = document.getElementById('upBtn'), ring = document.getElementById('upRing'), wa = document.getElementById('waBtn');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let ticking = false;
   const update = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     up.classList.toggle('show', y > innerHeight * .8);
-    const pr = Math.min(1, y / Math.max(1, max)); pct.textContent = Math.round(pr * 100) + '%'; fill.style.transform = `scaleY(${pr})`;
+    const pr = Math.min(1, y / Math.max(1, max));
+    if (ring) ring.style.strokeDashoffset = (132 * (1 - pr)).toFixed(2);
     up.classList.toggle('solo', !!wa && wa.classList.contains('gone'));
     ticking = false;
   };
