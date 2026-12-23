@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emprende UCSC · Referencia del proyecto | Cristóbal Faúndez</title>
+<meta name="description" content="Ficha técnica y referencia visual de la plataforma e-learning Emprende UCSC desarrollada para la Dirección de Innovación UCSC.">
+<link rel="icon" href="assets/logos/emprende-ucsc.png?v=4" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --surface: #14141a;
+    --border: rgba(255,255,255,.1);
+    --text: #f4f4f6;
+    --muted: #a1a1aa;
+    --red: #e5243b;
+    --ucsc: #4c2d6e;
+    --coral: #e75c6a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Barlow", system-ui, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(11,11,14,.9); backdrop-filter: blur(12px); z-index: 10; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .back { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; transition: border-color .2s; }
+  .back:hover { border-color: var(--red); }
+  .badge { font-size: 12px; color: #fcd34d; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.28); padding: 5px 12px; border-radius: 999px; }
+  main { padding: 48px 0 64px; display: grid; gap: 40px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .hero img { width: 64px; height: 64px; border-radius: 14px; background: #1e1530; padding: 6px; border: 1px solid var(--border); }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px, 5vw, 48px); margin: 0; line-height: 1.05; }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 16px; }
+  .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .card h2 { font-family: "Barlow Condensed", sans-serif; font-size: 24px; margin: 0 0 12px; }
+  .list { margin: 0; padding-left: 18px; color: #d4d4d8; display: grid; gap: 8px; font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tags span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--border); color: #e4e4e7; }
+  .shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0c0c10; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+  .sim { background: #fff; color: #1f2937; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .sim-head { background: var(--ucsc); color: #fff; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sim-head strong { font-size: 18px; letter-spacing: .02em; }
+  .sim-body { padding: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
+  .mod-btn { width: 100%; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; font: 600 13px "Barlow", sans-serif; color: #334155; cursor: pointer; margin-bottom: 6px; transition: all .15s; }
+  .mod-btn.on { background: var(--ucsc); border-color: var(--ucsc); color: #fff; }
+  .sim-panel h3 { margin: 0 0 8px; font-size: 19px; color: #111827; }
+  .sim-panel p { margin: 0 0 14px; font-size: 14px; color: #4b5563; }
+  .quiz { border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 14px; }
+  .quiz-btn { background: var(--coral); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: 600 13px "Barlow", sans-serif; cursor: pointer; }
+  .quiz-res { margin-top: 8px; font-size: 13px; font-weight: 600; color: #047857; }
+  footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 13px; }
+  .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  .foot-gh { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 800px) { .grid, .sim-body { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="back" href="index.html#proyectos">← Volver al portafolio</a>
+    <span class="badge">Archivo de proyecto · Dominio institucional original fuera de línea</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="assets/logos/emprende-ucsc.png?v=4" alt="Logo Emprende UCSC" width="64" height="64">
+    <div>
+      <h1>Plataforma E-Learning Emprende UCSC</h1>
+      <p class="sub">Dirección de Innovación UCSC · Capacitación asincrónica para emprendedores</p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Qué se construyó</h2>
+      <ul class="list">
+        <li>Estructura de cursos asincrónicos por módulos (Plan de Negocios I, Pitch Sólido, material complementario y glosario).</li>
+        <li>Flujo de evaluación con cuestionarios integrados por unidad para validar aprendizaje del emprendedor.</li>
+        <li>Optimización de rendimiento en WordPress + PHP: reducción de peso de activos, caché de páginas y mejora de tiempos de carga.</li>
+        <li>Mantenimiento evolutivo de secciones informativas, servicios de incubadora y postulaciones.</li>
+      </ul>
+      <div class="tags">
+        <span>WordPress</span>
+        <span>PHP</span>
+        <span>MySQL</span>
+        <span>Optimización Web</span>
+        <span>E-Learning</span>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/projects/emprende-ucsc.png" alt="Captura real de Emprende UCSC - Curso Pitch Sólido" width="510" height="359">
+      <figcaption>Captura real del entorno de cursos en producción (emprendeucsc.cl).</figcaption>
+    </figure>
+  </section>
+
+  <section class="sim" aria-label="Vista interactiva de referencia del módulo de curso">
+    <div class="sim-head">
+      <strong>Curso 0: Plan de Negocio I · Pitch Sólido</strong>
+      <span>Vista de referencia interactiva</span>
+    </div>
+    <div class="sim-body">
+      <div id="modList">
+        <button class="mod-btn on" type="button" data-mod="0">Módulo 1 · Propuesta de valor</button>
+        <button class="mod-btn" type="button" data-mod="1">Módulo 2 · Modelo de ingresos</button>
+        <button class="mod-btn" type="button" data-mod="2">Módulo 3 · Estructura de Pitch</button>
+        <button class="mod-btn" type="button" data-mod="3">Material complementario</button>
+        <button class="mod-btn" type="button" data-mod="4">Glosario</button>
+      </div>
+      <div class="sim-panel">
+        <h3 id="modTitle">Módulo 1 · Propuesta de valor</h3>
+        <p id="modDesc">Define hacia dónde se dirige la empresa, qué problema concreto resuelve y qué diferencia la solución frente a alternativas actuales para presentarlo con claridad ante jurado o inversionistas.</p>
+        <div class="quiz">
+          <button class="quiz-btn" id="quizBtn" type="button">Responder cuestionario de ejemplo</button>
+          <p class="quiz-res" id="quizRes" hidden>Unidad completada · En la plataforma real el avance quedaba registrado en el perfil del emprendedor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Referencia histórica de proyecto · Dirección de Innovación UCSC</span>
+    <a class="foot-gh" href="https://github.com/Faundezz21" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      Desarrollado por Faundezz21
+    </a>
+  </div>
+</footer>
+
+<script>
+const MODS = [
+  ['Módulo 1 · Propuesta de valor', 'Define hacia dónde se dirige la empresa, qué problema concreto resuelve y qué diferencia la solución frente a alternativas actuales para presentarlo con claridad ante jurado o inversionistas.'],
+  ['Módulo 2 · Modelo de ingresos', 'Estructura cómo el proyecto genera ingresos sostenibles, canales de adquisición y métricas clave para validar viabilidad comercial.'],
+  ['Módulo 3 · Estructura de Pitch', 'Guía paso a paso para armar un pitch sólido en 3 minutos: problema, solución, tracción, equipo y requerimiento de financiamiento.'],
+  ['Material complementario', 'Plantillas descargables de Canvas, planilla financiera básica y ejemplos de postulaciones CORFO utilizadas en la incubadora.'],
+  ['Glosario', 'Definiciones prácticas de MVP, PMF, CAC, LTV, punto de equilibrio y rondas tempranas para emprendedores.']
+];
+const btns = document.querySelectorAll('.mod-btn');
+const t = document.getElementById('modTitle'), d = document.getElementById('modDesc');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const [title, desc] = MODS[Number(b.dataset.mod)];
+  t.textContent = title;
+  d.textContent = desc;
+}));
+document.getElementById('quizBtn').addEventListener('click', () => {
+  document.getElementById('quizRes').hidden = false;
+});
+</script>
+</body>
+</html>
