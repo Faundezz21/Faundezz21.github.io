@@ -689,19 +689,25 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
     .shot::after { display: none; }
   }
   .shot figcaption, .preview figcaption { padding: 8px 12px; font-size: 12px; color: var(--text); border-top: 1px solid var(--border); background: var(--surface-solid); }
-  .insight-body { padding: 18px 18px 14px; background: #0b1520; }
-  .ik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .ik > div { border: 1px solid rgba(127,209,199,.18); border-radius: 8px; padding: 10px 12px; background: rgba(15,61,94,.35); }
-  .ik small { display: block; font-size: 11px; color: #8fa6b8; }
-  .ik strong { font: 700 22px "Barlow Condensed", sans-serif; color: #e8f1f7; }
-  .ik strong.warn { color: #f2a541; }
-  .it { display: block; margin: 16px 0 8px; font-size: 11px; color: #8fa6b8; }
-  .ibars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; }
+  .insight-body { padding: 14px; background: #F4F7FA; display: grid; gap: 10px; font-family: "Segoe UI", system-ui, sans-serif; }
+  .pbi-mini-head { background: #0F3D5E; color: #fff; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; }
+  .pbi-mini-head small { font-weight: 400; color: #cbd5e1; font-size: 11px; }
+  .ik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ik > div { border: 1px solid #E1DFDD; border-radius: 4px; padding: 9px 11px; background: #fff; }
+  .ik small { display: block; font-size: 10.5px; color: #52514e; font-weight: 600; text-transform: uppercase; }
+  .ik strong { font: 700 22px "Segoe UI", system-ui, sans-serif; color: #0F3D5E; }
+  .ik strong.warn { color: #d03b3b; }
+  .pbi-mini-chart { background: #fff; border: 1px solid #E1DFDD; border-radius: 4px; padding: 10px 12px; }
+  .it { display: block; margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #0b0b0b; }
+  .ibars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 132px; }
   .ib { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
-  .ib b { font-size: 11px; font-weight: 600; color: #c9d6e0; }
-  .ib i { flex-shrink: 0; width: 100%; height: calc(var(--h) * .72); min-height: 4px; border-radius: 4px 4px 0 0; background: #2b6f99; }
-  .ib.hi i { background: #f2a541; }
-  .ib span { font-size: 11px; color: #8fa6b8; }
+  .ib b { font-size: 10.5px; font-weight: 600; color: #52514e; }
+  .ib i { flex-shrink: 0; width: 100%; height: calc(var(--h) * .72); min-height: 4px; border-radius: 2px 2px 0 0; background: #2a78d6; }
+  .ib.hi i { background: #eb6834; }
+  .ib span { font-size: 10.5px; color: #52514e; }
+  .pbi-mini-tabs { display: flex; gap: 12px; border-top: 1px solid #E1DFDD; padding: 6px 12px 0; background: #fff; margin: 0 -14px -14px; font-size: 11px; font-weight: 600; color: #52514e; }
+  .pbi-mini-tabs span { padding: 5px 2px 7px; border-bottom: 2.5px solid transparent; }
+  .pbi-mini-tabs span.on { color: #0F3D5E; border-bottom-color: #eda100; }
   @media (max-width: 760px) { .shot { margin-top: 18px; } .ik { grid-template-columns: 1fr 1fr; } .ik > div:last-child { display: none; } .ibars { height: 120px; gap: 5px; } }
   .preview { margin: 0; }
   .preview figcaption { margin-top: 10px; font-size: 12px; color: var(--faint); text-align: right; }
@@ -1149,11 +1155,15 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
             <div class="tags"><span>Python</span><span>Pandas</span><span>Parquet</span><span>Power BI</span><span>DAX</span></div>
             <div class="demo-bar"><a class="demo-btn" href="vortex-insight.html"><i aria-hidden="true"></i>Abrir tablero interactivo ↗</a><span class="demo-note">Datos reales 2019–2025</span></div>
             <figure class="shot insight-shot">
-              <div class="win-bar"><i></i><i></i><i></i><span>vortex insight / modalidad de compra</span></div>
+              <div class="win-bar"><i></i><i></i><i></i><span>power bi / vortesinsight</span></div>
               <div class="insight-body">
-                <div class="ik"><div><small>Órdenes de compra</small><strong>12,8 M</strong></div><div><small>Trato directo por emergencia</small><strong>38%</strong></div><div><small>HHI combustibles 2023</small><strong class="warn">5.638</strong></div></div>
-                <small class="it">% del monto comprado por trato directo</small>
-                <div class="ibars"><div class="ib"><b>16,9%</b><i style="--h:56.3%"></i><span>2019</span></div><div class="ib hi"><b>28,3%</b><i style="--h:94.3%"></i><span>2020</span></div><div class="ib"><b>25,6%</b><i style="--h:85.3%"></i><span>2021</span></div><div class="ib"><b>23,1%</b><i style="--h:77.0%"></i><span>2022</span></div><div class="ib"><b>27,5%</b><i style="--h:91.7%"></i><span>2023</span></div><div class="ib"><b>20,3%</b><i style="--h:67.7%"></i><span>2024</span></div><div class="ib hi"><b>11,5%</b><i style="--h:38.3%"></i><span>2025</span></div></div>
+                <div class="pbi-mini-head"><span>VortesInsight · ChileCompra 2019–2025</span><small>Power BI Report</small></div>
+                <div class="ik"><div><small>Órdenes de compra</small><strong>12,8 M</strong></div><div><small>Trato directo emergencia</small><strong>38%</strong></div><div><small>HHI combustibles 2023</small><strong class="warn">5.638</strong></div></div>
+                <div class="pbi-mini-chart">
+                  <small class="it">% del monto comprado por trato directo</small>
+                  <div class="ibars"><div class="ib"><b>16,9%</b><i style="--h:56.3%"></i><span>2019</span></div><div class="ib hi"><b>28,3%</b><i style="--h:94.3%"></i><span>2020</span></div><div class="ib"><b>25,6%</b><i style="--h:85.3%"></i><span>2021</span></div><div class="ib"><b>23,1%</b><i style="--h:77.0%"></i><span>2022</span></div><div class="ib"><b>27,5%</b><i style="--h:91.7%"></i><span>2023</span></div><div class="ib"><b>20,3%</b><i style="--h:67.7%"></i><span>2024</span></div><div class="ib hi"><b>11,5%</b><i style="--h:38.3%"></i><span>2025</span></div></div>
+                </div>
+                <div class="pbi-mini-tabs" aria-hidden="true"><span class="on">Visión general</span><span>Modalidad y Compra Ágil</span><span>Concentración HHI</span></div>
               </div>
               <figcaption>Cifras reales del análisis (ChileCompra 2019–2025, pesos de diciembre 2025)</figcaption>
             </figure>
