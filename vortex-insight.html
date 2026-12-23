@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex Insight · Tablero BI ChileCompra 2019–2025</title>
+<meta name="description" content="Tablero interactivo de análisis de compras públicas de Chile 2019–2025 (12,8 millones de órdenes de compra ChileCompra).">
+<link rel="icon" href="assets/logos/vortex-insight.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182133;
+    --border: rgba(255,255,255,.09);
+    --text: #f3f6fc;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --red: #e5243b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Barlow", system-ui, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+  header { border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; background: rgba(11,15,23,.92); backdrop-filter: blur(12px); z-index: 20; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); transition: border-color .2s; }
+  .btn:hover { border-color: var(--blue); }
+  main { padding: 32px 0 56px; display: grid; gap: 24px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(28px, 4vw, 42px); margin: 0; line-height: 1.05; }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font: 600 13px "Barlow", sans-serif; cursor: pointer; transition: all .15s; }
+  .f-btn.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi strong { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 32px; margin-top: 4px; line-height: 1; }
+  .kpi small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .panel h2 { font-size: 16px; margin: 0 0 4px; font-weight: 700; }
+  .panel p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .canvas-box { position: relative; height: 260px; }
+  .notes { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .notes h3 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+  .notes p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  footer { border-top: 1px solid var(--border); padding: 20px 0; color: var(--muted); font-size: 13px; }
+  .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  .foot-gh { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .charts, .notes { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <img src="assets/logos/vortex-insight.svg" alt="" width="28" height="28">
+      <span>Vortex Insight · ChileCompra BI</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="index.html#p-insight">← Volver al portafolio</a>
+      <a class="btn" href="https://github.com/Faundezz21/Vortes_Insight" target="_blank" rel="noopener">Ver pipeline en GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>Competencia en Compras Públicas (2019–2025)</h1>
+      <p class="sub">12,8 millones de órdenes de compra (~60 GB CSV de ChileCompra) deflactadas a pesos de diciembre 2025.</p>
+    </div>
+    <div class="filters" id="periodFilters" role="group" aria-label="Filtrar período">
+      <button class="f-btn on" type="button" data-range="all">2019–2025</button>
+      <button class="f-btn" type="button" data-range="pandemia">Pandemia (2020–2022)</button>
+      <button class="f-btn" type="button" data-range="reciente">Reciente (2023–2025)</button>
+    </div>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi"><span>Órdenes analizadas</span><strong>12,8 M</strong><small>84 archivos mensuales ChileCompra</small></div>
+    <div class="kpi"><span>Peak trato directo</span><strong style="color:var(--amber)">28,3%</strong><small>Año 2020 (vs 16,9% en 2019)</small></div>
+    <div class="kpi"><span>Causal emergencia</span><strong>38,0%</strong><small>Del monto total sin licitación</small></div>
+    <div class="kpi"><span>HHI combustibles 2023</span><strong style="color:var(--red)">5.638</strong><small>Umbral alta concentración: 2.500</small></div>
+  </section>
+
+  <section class="charts">
+    <article class="panel">
+      <h2>% del monto comprado por Trato Directo</h2>
+      <p>La pandemia duplicó el trato directo; recién en 2025 bajó a 11,5% con la Ley 21.634.</p>
+      <div class="canvas-box"><canvas id="cTrato"></canvas></div>
+    </article>
+
+    <article class="panel">
+      <h2>Trato directo por causal "Emergencia"</h2>
+      <p>Miles de millones de pesos reales (dic 2025). En 2020 se multiplicó por 4,9×.</p>
+      <div class="canvas-box"><canvas id="cEmerg"></canvas></div>
+    </article>
+
+    <article class="panel">
+      <h2>Compra Ágil vs Convenio Marco</h2>
+      <p>Las compras pequeñas migraron de Convenio Marco a Compra Ágil (42% de las órdenes en 2025).</p>
+      <div class="canvas-box"><canvas id="cMod"></canvas></div>
+    </article>
+
+    <article class="panel">
+      <h2>Concentración HHI: Combustibles vs Medicamentos</h2>
+      <p>Combustibles llegó a 75% de cuota en un proveedor en 2023; medicamentos se mantiene competitivo.</p>
+      <div class="canvas-box"><canvas id="cHhi"></canvas></div>
+    </article>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h3>1. Efecto pandemia y Ley 21.634</h3>
+      <p>El trato directo se mantuvo sobre 23% durante cuatro años seguidos (2020–2023) y cayó a 11,5% en 2025 tras modernizarse la ley de compras.</p>
+    </div>
+    <div>
+      <h3>2. Fin del "apuro de diciembre"</h3>
+      <p>Diciembre concentraba 12,7% del gasto anual en 2019 y bajó a 7,5% en 2025 (un mes neutro pesa 8,3%).</p>
+    </div>
+    <div>
+      <h3>3. Calidad y deflación INE</h3>
+      <p>Pipeline en Python + Parquet con normalización de moneda vía IPC mensual del INE (API mindicador.cl).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Vortex Insight · Datos abiertos ChileCompra 2019–2025</span>
+    <a class="foot-gh" href="https://github.com/Faundezz21" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      Desarrollado por Faundezz21
+    </a>
+  </div>
+</footer>
+
+<script>
+const YEARS = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+const DATA = {
+  trato: [16.9, 28.3, 25.6, 23.1, 27.5, 20.3, 11.5],
+  emerg: [375, 1852, 1486, 1061, 1216, 918, 689],
+  conv: [22.6, 18.4, 15.1, 11.8, 8.9, 6.4, 4.8],
+  agil: [0, 1.4, 2.8, 3.7, 4.6, 5.5, 6.2],
+  hhiComb: [1535, 2410, 3290, 4180, 5638, 3420, 2158],
+  hhiMed: [215, 240, 260, 255, 275, 230, 205]
+};
+
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.borderColor = 'rgba(255,255,255,.08)';
+
+const baseOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 12 } } } };
+
+const cTrato = new Chart(document.getElementById('cTrato'), {
+  type: 'bar',
+  data: { labels: YEARS, datasets: [{ label: '% Trato Directo', data: DATA.trato, backgroundColor: YEARS.map(y => y === '2020' || y === '2025' ? '#f59e0b' : '#3b82f6'), borderRadius: 6 }] },
+  options: { ...baseOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } }
+});
+
+const cEmerg = new Chart(document.getElementById('cEmerg'), {
+  type: 'line',
+  data: { labels: YEARS, datasets: [{ label: 'Miles de MM $', data: DATA.emerg, borderColor: '#e5243b', backgroundColor: 'rgba(229,36,59,.15)', fill: true, tension: .32, pointRadius: 4 }] },
+  options: { ...baseOpts, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+const cMod = new Chart(document.getElementById('cMod'), {
+  type: 'line',
+  data: {
+    labels: YEARS,
+    datasets: [
+      { label: 'Convenio Marco (% monto)', data: DATA.conv, borderColor: '#60a5fa', tension: .3 },
+      { label: 'Compra Ágil (% monto)', data: DATA.agil, borderColor: '#10b981', tension: .3 }
+    ]
+  },
+  options: { ...baseOpts, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } }
+});
+
+const cHhi = new Chart(document.getElementById('cHhi'), {
+  type: 'bar',
+  data: {
+    labels: YEARS,
+    datasets: [
+      { label: 'Combustibles (HHI)', data: DATA.hhiComb, backgroundColor: '#f59e0b', borderRadius: 5 },
+      { label: 'Medicamentos (HHI)', data: DATA.hhiMed, backgroundColor: '#10b981', borderRadius: 5 }
+    ]
+  },
+  options: { ...baseOpts, scales: { y: { beginAtZero: true } } }
+});
+
+const RANGES = { all: [0, 7], pandemia: [1, 4], reciente: [4, 7] };
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const [a, b] = RANGES[btn.dataset.range];
+    const lbls = YEARS.slice(a, b);
+    cTrato.data.labels = lbls;
+    cTrato.data.datasets[0].data = DATA.trato.slice(a, b);
+    cTrato.data.datasets[0].backgroundColor = lbls.map(y => y === '2020' || y === '2025' ? '#f59e0b' : '#3b82f6');
+    cTrato.update();
+
+    cEmerg.data.labels = lbls;
+    cEmerg.data.datasets[0].data = DATA.emerg.slice(a, b);
+    cEmerg.update();
+
+    cMod.data.labels = lbls;
+    cMod.data.datasets[0].data = DATA.conv.slice(a, b);
+    cMod.data.datasets[1].data = DATA.agil.slice(a, b);
+    cMod.update();
+
+    cHhi.data.labels = lbls;
+    cHhi.data.datasets[0].data = DATA.hhiComb.slice(a, b);
+    cHhi.data.datasets[1].data = DATA.hhiMed.slice(a, b);
+    cHhi.update();
+  });
+});
+</script>
+</body>
+</html>
