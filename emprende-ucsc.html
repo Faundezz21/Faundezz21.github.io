@@ -12,7 +12,7 @@
 <style>
   :root {
     --bg: #0b0b0e;
-    --surface: #14141a;
+    --surface: #131319;
     --border: rgba(255,255,255,.1);
     --text: #f4f4f6;
     --muted: #a1a1aa;
@@ -22,41 +22,53 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: "Barlow", system-ui, sans-serif; line-height: 1.6; }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-  header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(11,11,14,.9); backdrop-filter: blur(12px); z-index: 10; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: rgba(11,11,14,.92); backdrop-filter: blur(12px); z-index: 10; }
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .back { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; transition: border-color .2s; }
   .back:hover { border-color: var(--red); }
-  .badge { font-size: 12px; color: #fcd34d; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.28); padding: 5px 12px; border-radius: 999px; }
-  main { padding: 48px 0 64px; display: grid; gap: 40px; }
-  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .badge { font-size: 12px; color: #fcd34d; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.25); padding: 5px 12px; border-radius: 999px; }
+  main { padding: 40px 0 64px; display: grid; gap: 32px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
   .hero img { width: 64px; height: 64px; border-radius: 14px; background: #1e1530; padding: 6px; border: 1px solid var(--border); }
   h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px, 5vw, 48px); margin: 0; line-height: 1.05; }
-  .sub { color: var(--muted); margin: 6px 0 0; font-size: 16px; }
-  .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
   .card h2 { font-family: "Barlow Condensed", sans-serif; font-size: 24px; margin: 0 0 12px; }
-  .list { margin: 0; padding-left: 18px; color: #d4d4d8; display: grid; gap: 8px; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .list { margin: 0; padding-left: 18px; color: #d4d4d8; display: grid; gap: 10px; font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .tags span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--border); color: #e4e4e7; }
-  .shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0c0c10; }
-  .shot img { display: block; width: 100%; height: auto; }
+  .shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0c0c10; display: flex; flex-direction: column; }
+  .win-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #18181f; border-bottom: 1px solid var(--border); }
+  .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .win-bar i:nth-child(2) { background: #f59e0b; }
+  .win-bar i:nth-child(3) { background: #22c55e; }
+  .win-bar span { margin-left: 8px; font-size: 12px; color: var(--muted); }
+  .shot img { display: block; width: 100%; height: auto; flex: 1; object-fit: cover; }
   .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
-  .sim { background: #fff; color: #1f2937; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
-  .sim-head { background: var(--ucsc); color: #fff; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .sim-head strong { font-size: 18px; letter-spacing: .02em; }
-  .sim-body { padding: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
-  .mod-btn { width: 100%; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; font: 600 13px "Barlow", sans-serif; color: #334155; cursor: pointer; margin-bottom: 6px; transition: all .15s; }
+
+  .browser-sim { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #fff; color: #1f2937; box-shadow: 0 24px 60px -30px rgba(0,0,0,.85); }
+  .sim-nav { background: #3b2258; color: #fff; padding: 12px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+  .sim-nav-links { display: flex; flex-wrap: wrap; gap: 16px; color: #e9d5ff; font-weight: 600; letter-spacing: .04em; }
+  .sim-cta { background: var(--coral); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 700; }
+  .sim-hero { background: var(--ucsc); color: #fff; padding: 26px 22px; text-align: center; }
+  .sim-hero small { display: block; text-transform: uppercase; letter-spacing: .1em; color: #e9d5ff; font-size: 11px; margin-bottom: 4px; }
+  .sim-hero h2 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: 34px; }
+  .sim-body { padding: 24px; display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+  .mod-btn { width: 100%; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font: 600 13px "Barlow", sans-serif; color: #334155; cursor: pointer; margin-bottom: 8px; transition: all .15s; }
+  .mod-btn:hover { border-color: var(--ucsc); }
   .mod-btn.on { background: var(--ucsc); border-color: var(--ucsc); color: #fff; }
-  .sim-panel h3 { margin: 0 0 8px; font-size: 19px; color: #111827; }
-  .sim-panel p { margin: 0 0 14px; font-size: 14px; color: #4b5563; }
-  .quiz { border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 14px; }
-  .quiz-btn { background: var(--coral); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: 600 13px "Barlow", sans-serif; cursor: pointer; }
-  .quiz-res { margin-top: 8px; font-size: 13px; font-weight: 600; color: #047857; }
+  .sim-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; }
+  .sim-panel h3 { margin: 0 0 8px; font-size: 20px; color: #111827; }
+  .sim-panel p { margin: 0 0 16px; font-size: 14.5px; color: #4b5563; }
+  .quiz { border-top: 1px solid #e2e8f0; padding-top: 14px; }
+  .quiz-btn { background: var(--coral); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font: 600 13px "Barlow", sans-serif; cursor: pointer; }
+  .quiz-res { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #047857; }
   footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 13px; }
   .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
   .foot-gh { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-  @media (max-width: 800px) { .grid, .sim-body { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .grid, .sim-body { grid-template-columns: 1fr; } .sim-nav-links { display: none; } }
 </style>
 </head>
 <body>
@@ -78,13 +90,15 @@
 
   <section class="grid">
     <div class="card">
-      <h2>Qué se construyó</h2>
-      <ul class="list">
-        <li>Estructura de cursos asincrónicos por módulos (Plan de Negocios I, Pitch Sólido, material complementario y glosario).</li>
-        <li>Flujo de evaluación con cuestionarios integrados por unidad para validar aprendizaje del emprendedor.</li>
-        <li>Optimización de rendimiento en WordPress + PHP: reducción de peso de activos, caché de páginas y mejora de tiempos de carga.</li>
-        <li>Mantenimiento evolutivo de secciones informativas, servicios de incubadora y postulaciones.</li>
-      </ul>
+      <div>
+        <h2>Qué se construyó</h2>
+        <ul class="list">
+          <li>Estructura de cursos asincrónicos por módulos (Plan de Negocios I, Pitch Sólido, material complementario y glosario).</li>
+          <li>Evaluaciones con cuestionarios integrados por unidad para validar el avance de cada emprendedor.</li>
+          <li>Optimización de rendimiento en WordPress + PHP: compresión de activos, caché de páginas y mejora de tiempos de carga.</li>
+          <li>Mantenimiento evolutivo de secciones informativas, servicios de incubadora y postulaciones.</li>
+        </ul>
+      </div>
       <div class="tags">
         <span>WordPress</span>
         <span>PHP</span>
@@ -95,15 +109,22 @@
     </div>
 
     <figure class="shot">
+      <div class="win-bar"><i></i><i></i><i></i><span>emprendeucsc.cl / cursos</span></div>
       <img src="assets/projects/emprende-ucsc.png" alt="Captura real de Emprende UCSC - Curso Pitch Sólido" width="510" height="359">
-      <figcaption>Captura real del entorno de cursos en producción (emprendeucsc.cl).</figcaption>
+      <figcaption>Captura real del entorno de cursos en producción.</figcaption>
     </figure>
   </section>
 
-  <section class="sim" aria-label="Vista interactiva de referencia del módulo de curso">
-    <div class="sim-head">
-      <strong>Curso 0: Plan de Negocio I · Pitch Sólido</strong>
-      <span>Vista de referencia interactiva</span>
+  <section class="browser-sim" aria-label="Vista interactiva de referencia del módulo de curso">
+    <div class="win-bar"><i></i><i></i><i></i><span>simulador interactivo · curso 0: plan de negocio I</span></div>
+    <div class="sim-nav">
+      <strong>EMPRENDE UCSC</strong>
+      <div class="sim-nav-links"><span>HOME</span><span>SERVICIOS</span><span>CURSOS</span><span>PROGRAMA ELÉVATE</span></div>
+      <span class="sim-cta">Incubadora UCSC</span>
+    </div>
+    <div class="sim-hero">
+      <small>Curso 0 · Plan de Negocio I</small>
+      <h2>Pitch Sólido</h2>
     </div>
     <div class="sim-body">
       <div id="modList">
